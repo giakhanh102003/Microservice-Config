@@ -1,0 +1,22 @@
+# Cấu hình định tuyến (routing) cho Gateway
+spring:
+  cloud:
+    gateway:
+      routes:
+        # Route cho user-service
+        - id: user-service-route
+          uri: lb://USER-SERVICE  # 'lb' nghĩa là Load Balancer, sẽ tìm USER-SERVICE qua Eureka
+          predicates:
+            - Path=/users/** # Mọi request có đường dẫn /users/... sẽ được chuyển đến user-service
+
+        # Route cho product-service
+        - id: product-service-route
+          uri: lb://PRODUCT-SERVICE
+          predicates:
+            - Path=/products/** # Mọi request có đường dẫn /products/... sẽ được chuyển đến product-service
+
+# Cấu hình để Gateway tự đăng ký với Eureka Server
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
